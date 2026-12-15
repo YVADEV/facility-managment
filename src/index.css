@@ -1,0 +1,383 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --primary: #0066ff;
+  --primary-hover: #0052d6;
+  --primary-active: #0047b8;
+  --primary-soft: #eaf2ff;
+  --background: #f5f7fa;
+  --surface: #ffffff;
+  --surface-secondary: #f8fafc;
+  --text-primary: #101828;
+  --text-secondary: #667085;
+  --text-muted: #98a2b3;
+  --border: #e4e7ec;
+  --divider: #eaecf0;
+  --success: #16a34a;
+  --success-soft: #ecfdf3;
+  --warning: #f59e0b;
+  --warning-soft: #fffaeb;
+  --danger: #ef4444;
+  --danger-soft: #fef3f2;
+  color-scheme: light;
+}
+
+.dark {
+  --primary: #438cff;
+  --primary-hover: #6aa4ff;
+  --primary-active: #2f78f0;
+  --primary-soft: #162d4d;
+  --background: #0b1018;
+  --surface: #151b26;
+  --surface-secondary: #1c2431;
+  --text-primary: #f8fafc;
+  --text-secondary: #98a2b3;
+  --text-muted: #667085;
+  --border: #293344;
+  --divider: #232b3a;
+  --success: #22c55e;
+  --success-soft: #052e1a;
+  --warning: #f59e0b;
+  --warning-soft: #3a2a08;
+  --danger: #f87171;
+  --danger-soft: #3f1d1d;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-soft: var(--primary-soft);
+  --color-canvas: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-secondary);
+  --color-ink: var(--text-primary);
+  --color-subtle: var(--text-secondary);
+  --color-faint: var(--text-muted);
+  --color-line: var(--border);
+  --color-divider: var(--divider);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--background);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+dialog.modal,
+dialog.drawer {
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0;
+  box-shadow: 0 16px 40px rgba(16, 24, 40, 0.12);
+}
+
+dialog.modal {
+  margin: auto;
+  width: min(560px, calc(100% - 24px));
+  max-height: min(860px, calc(100dvh - 32px));
+  border-radius: 24px;
+}
+
+dialog.modal.wide {
+  width: min(760px, calc(100% - 24px));
+}
+
+dialog.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(440px, 100%);
+  border-radius: 0;
+  border-top: 0;
+  border-bottom: 0;
+  border-right: 0;
+}
+
+dialog.modal::backdrop,
+dialog.drawer::backdrop {
+  background: rgba(16, 24, 40, 0.45);
+}
+
+@media (max-width: 767px) {
+  dialog.drawer {
+    margin: auto 0 0;
+    height: auto;
+    max-height: 92dvh;
+    width: 100%;
+    border-radius: 24px 24px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.modal[open],
+  dialog.drawer[open] {
+    animation: estate-rise 220ms ease;
+  }
+}
+
+@keyframes estate-rise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.fc {
+  --fc-border-color: var(--border);
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: var(--surface-secondary);
+  --fc-today-bg-color: color-mix(in srgb, var(--primary) 8%, transparent);
+  --fc-list-event-hover-bg-color: var(--surface-secondary);
+  font-family: inherit;
+}
+
+.fc .fc-scrollgrid,
+.fc .fc-theme-standard td,
+.fc .fc-theme-standard th {
+  border-color: var(--border);
+}
+
+.fc .fc-col-header-cell-cushion,
+.fc .fc-daygrid-day-number,
+.fc .fc-list-day-text,
+.fc .fc-list-day-side-text {
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.fc .fc-daygrid-day-number {
+  padding: 8px 8px 0;
+  font-size: 12px;
+}
+
+.fc .fc-day-other .fc-daygrid-day-number {
+  color: var(--text-muted);
+}
+
+.fc .fc-event,
+.fc .fc-daygrid-event {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  margin: 1px 4px;
+}
+
+.fc .fc-daygrid-event-harness {
+  margin-top: 2px;
+}
+
+.fc .fc-daygrid-day-frame {
+  min-height: 88px;
+}
+
+.calendar-fill {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.calendar-fill .fc {
+  height: 100%;
+  min-height: 0;
+  flex: 1;
+}
+
+.calendar-fill .fc .fc-view-harness {
+  flex: 1;
+  min-height: 0;
+}
+
+.calendar-fill .fc .fc-daygrid-day {
+  position: relative;
+  overflow: hidden;
+}
+
+.calendar-fill .fc .fc-daygrid-day-frame {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.calendar-fill .fc .fc-daygrid-body .fc-scroller,
+.calendar-fill .fc .fc-scroller-liquid-absolute {
+  overflow: hidden;
+}
+
+.calendar-fill .fc .fc-daygrid-day-number {
+  padding: 4px 6px 0;
+}
+
+.fc .fc-daygrid-more-link {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 6px 4px;
+}
+
+.fc .fc-popover {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgb(16 24 40 / 24%);
+  overflow: hidden;
+  z-index: 40;
+}
+
+.fc .fc-popover-header {
+  background: var(--surface);
+  color: var(--text-primary);
+  padding: 12px 12px 8px 16px;
+}
+
+.fc .fc-popover-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.fc .fc-popover-close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  color: var(--text-secondary);
+  opacity: 1;
+  font-size: 18px;
+}
+
+.fc .fc-popover-body {
+  background: var(--surface);
+  max-height: min(420px, 70vh);
+  overflow: auto;
+  padding: 4px 8px 10px;
+}
+
+.fc .fc-more-popover {
+  min-width: 320px;
+}
+
+.fc .fc-more-popover .fc-daygrid-event-harness {
+  position: relative;
+  margin: 0 0 4px;
+}
+
+.fc .fc-more-popover .fc-event-main,
+.fc .fc-more-popover .fc-daygrid-event {
+  width: 100%;
+  min-width: 0;
+}
+
+.fc .fc-more-popover .fc-daygrid-event {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--surface-secondary);
+}
+
+.fc-more-popover .event-chip > span:first-child {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.fc-more-popover .event-copy {
+  display: flex;
+  flex-direction: column;
+  white-space: normal;
+}
+
+.fc-more-popover .event-property {
+  display: block;
+  font-size: 11px;
+}
+
+.fc-daygrid-day .event-amount {
+  display: none;
+}
+
+.fc-more-popover .event-amount {
+  display: inline;
+  margin-left: auto;
+  color: var(--text-primary);
+}
+
+.calendar-fill .fc .fc-daygrid-day:has(.fc-popover),
+.calendar-fill .fc .fc-daygrid-day-frame:has(.fc-popover) {
+  overflow: visible;
+  z-index: 5;
+}
+
+.fc .fc-highlight {
+  background: var(--primary-soft);
+}
+
+.fc-theme-standard .fc-list {
+  border-color: var(--border);
+}
+
+@media (max-width: 767px) {
+  .fc .fc-daygrid-day-frame {
+    min-height: 64px;
+  }
+}

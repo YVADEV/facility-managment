@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5F7FA" />
+    <title>Estate OS</title>
+    <script>
+      try {
+        const saved = JSON.parse(localStorage.getItem('estate-os-prefs') || '{}')
+        const theme = saved.state && saved.state.theme ? saved.state.theme : 'system'
+        const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) document.documentElement.classList.add('dark')
+        const locale = saved.state && saved.state.locale === 'en' ? 'en' : 'ro'
+        document.documentElement.lang = locale
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
